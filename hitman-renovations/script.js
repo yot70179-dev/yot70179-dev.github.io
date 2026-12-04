@@ -1,0 +1,11 @@
+const header=document.querySelector('.site-header');
+const toggle=document.querySelector('.menu-toggle');
+const mobileMenu=document.querySelector('.mobile-menu');
+window.addEventListener('scroll',()=>header.classList.toggle('sticky',window.scrollY>100),{passive:true});
+toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));mobileMenu.classList.toggle('open',!open);mobileMenu.setAttribute('aria-hidden',String(open));});
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{toggle.setAttribute('aria-expanded','false');mobileMenu.classList.remove('open');mobileMenu.setAttribute('aria-hidden','true');}));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -30px'});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.querySelectorAll('.service-card button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelector('[name="service"]').value=btn.closest('.service-card').dataset.service;document.querySelector('#contact').scrollIntoView({behavior:'smooth'});}));
+document.querySelector('#leadForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const msg=`שלום חיטמן שיפוצים, הגעתי דרך האתר.%0A%0Aשם: ${encodeURIComponent(d.get('name'))}%0Aסוג עבודה: ${encodeURIComponent(d.get('service'))}%0Aמיקום: ${encodeURIComponent(d.get('location'))}%0Aפרטים: ${encodeURIComponent(d.get('details')||'לא צוין')}`;window.open(`https://wa.me/972549529843?text=${msg}`,'_blank','noopener');});
+document.querySelector('#year').textContent=new Date().getFullYear();
