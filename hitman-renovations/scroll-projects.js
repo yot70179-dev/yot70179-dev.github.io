@@ -1,4 +1,27 @@
 const projectScenes=[...document.querySelectorAll('[data-project]')];
+const projectIntro=document.querySelector('.concept-intro');
+if(projectIntro){
+  projectIntro.querySelector('.section-kicker').textContent='הדמיות לפני ואחרי · חוויית גלילה אינטראקטיבית';
+  projectIntro.querySelector('h2').innerHTML='מהמצב הקיים<br><span>לתוצאה שתכננתם.</span>';
+  projectIntro.querySelector('p').textContent='גללו כדי לחשוף את השינוי. ההדמיות נועדו להמחיש את פוטנציאל השיפוץ ואת רמת הגמר האפשרית.';
+}
+const realProjectCopy=[
+  ['הדמיית שינוי 01','מקיר עייף<br>לסלון מדויק.','תיקוני טיח, צבע נקי וגמר שמעניק לחלל תחושה חדשה לגמרי.'],
+  ['הדמיית שינוי 02','מחדר רחצה ישן<br>לספא ביתי.','חיפויים חדשים, מקלחון זכוכית, נגרות ותאורה חמה בחלל אחד מדויק.'],
+  ['הדמיית שינוי 03','מחדר ריק<br>לחדר רגוע.','קירות חלקים, רצפת עץ ונגרות שמשלימים חדר שינה חם ומזמין.'],
+  ['הדמיית שינוי 04','ממטבח מיושן<br>ללב של הבית.','תכנון מחדש, אחסון חכם, משטחי אבן ותאורה פונקציונלית.'],
+  ['הדמיית שינוי 05','מחצר לא גמורה<br>לאירוח מושלם.','ריצוף, פרגולה, תאורה וגמרי חוץ שהופכים את החצר לחלל אמיתי.']
+];
+projectScenes.forEach((scene,index)=>{
+  scene.querySelector('.state-before').textContent='בתהליך';
+  scene.querySelector('.state-after').textContent='התוצאה';
+  if(index<realProjectCopy.length){
+    const copy=scene.querySelector('.project-copy');
+    copy.querySelector('span').textContent=realProjectCopy[index][0];
+    copy.querySelector('h3').innerHTML=realProjectCopy[index][1];
+    copy.querySelector('p').textContent=realProjectCopy[index][2];
+  }
+});
 let ticking=false;
 function paintProjects(){
   const vh=window.innerHeight;
