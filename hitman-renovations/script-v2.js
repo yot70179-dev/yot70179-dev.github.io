@@ -8,6 +8,8 @@ const serviceData={
   'פרגולות אלומיניום':{intro:'מערכת עמידה ומדויקת שמעניקה הצללה עם מעט תחזוקה.',items:[['פרגולה קבועה','תכנון והקמה לפי מידות השטח ונקודות העיגון.'],['קירוי אטום','לוחות קירוי, חפיפות, סגירות קצה וניקוז.'],['הצללה','שלבים או פתרון הצללה בהתאם לכיוון השמש.'],['סגירות צד','פתרונות הגנה משמש, רוח וגשם בהתאם לשטח.'],['מרזב משולב','איסוף והובלת מי גשם לנקודת ניקוז.'],['תיקון וחידוש','החלפת חלקים, חיזוק חיבורים וטיפול באטימה.']],steps:['מדידה ותכנון ניקוז','ייצור והתאמת המערכת','התקנה, איטום ובדיקת גמר']}
 };
 
+serviceData['ריצוף וחיפוי']=serviceData['ריצוף וחיפויים'];
+
 const header=document.querySelector('.site-header');
 addEventListener('scroll',()=>header.classList.toggle('sticky',scrollY>30),{passive:true});
 const menuBtn=document.querySelector('.menu-toggle'),mobileMenu=document.querySelector('.mobile-menu');
@@ -18,7 +20,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('v
 const modal=document.querySelector('#serviceModal'),modalTitle=document.querySelector('#modalTitle'),modalIntro=document.querySelector('#modalIntro'),modalServices=document.querySelector('#modalServices'),modalSteps=document.querySelector('#modalSteps');let activeService='',activeSub='';
 function openService(name){const data=serviceData[name];if(!data)return;activeService=name;activeSub='';modalTitle.textContent=name;modalIntro.textContent=data.intro;modalServices.innerHTML=data.items.map(([title,copy])=>`<button type="button" data-sub="${title}"><b>${title}</b><span>${copy}</span><i>בחירה</i></button>`).join('');modalSteps.innerHTML=data.steps.map(x=>`<li>${x}</li>`).join('');modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');modal.querySelector('.modal-close').focus()}
 function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open')}
-document.querySelectorAll('.service-card').forEach(card=>{card.addEventListener('click',e=>{if(e.target.closest('button')||e.currentTarget===card)openService(card.dataset.service)});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openService(card.dataset.service)}})});
+document.querySelectorAll('.service-card, .work-card').forEach(card=>{card.addEventListener('click',()=>openService(card.dataset.service));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openService(card.dataset.service)}})});
 modalServices.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;modalServices.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');activeSub=b.dataset.sub});
 modal.querySelectorAll('[data-close]').forEach(x=>x.addEventListener('click',closeModal));addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
