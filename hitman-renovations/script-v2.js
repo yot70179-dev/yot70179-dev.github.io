@@ -9,8 +9,12 @@ const serviceData={
 };
 
 serviceData['ריצוף וחיפוי']=serviceData['ריצוף וחיפויים'];
+serviceData['עבודות גבס']={intro:'עבודות גבס שמחברות תכנון, תשתיות וגמר נקי כחלק מהשיפוץ.',items:[['מחיצות גבס','חלוקת חלל מחדש עם קונסטרוקציה, בידוד ולוחות מתאימים.'],['הנמכות תקרה','הנמכה להסתרת תשתיות, מיזוג ותכנון תאורה.'],['נישות ומדפים','נישות דקורטיביות, ספריות ומדפים לפי מידה.'],['מזנוני גבס','בניית קיר טלוויזיה ומזנון משולב עם הכנות חשמל.'],['תאורה נסתרת','קרניזים, פסי לד והכנות מדויקות לגופי תאורה.'],['סגירת פתחים','סגירת דלתות, חלונות או אזורי שירות והתאמת הגמר לקיר.'],['גבס עמיד למים','לוחות ייעודיים לאזורים לחים לפי תנאי המקום.'],['תיקוני גבס','פתיחת אזור תקלה, תיקון, שפכטל וצביעה משלימה.']],steps:['מדידה ותכנון נקודות החשמל','הקמת קונסטרוקציה ותשתיות','סגירה, שפכטל וצביעה']};
+serviceData['דקים']={intro:'תכנון, התקנה וחידוש של דקים כחלק מעבודות החוץ שמוצגות בעמוד העסק.',items:[['דק עץ אורן','תשתית מפולסת, חיבורים נכונים ושכבת הגנה לעץ.'],['דק איפאה','התקנה מדויקת של עץ קשה ועמיד בגמר מוקפד.'],['דק סינתטי','מערכת עמידה בתחזוקה נמוכה ובמבחר גוונים.'],['חידוש דק','ניקוי עמוק, שיוף, החלפת לוחות פגומים ושימון.'],['תיקון תשתית','חיזוק קורות, יישור אזורים שקעו והחלפת חיבורים.'],['מדרגות דק','בניית מדרגות והשלמת מפלסים במראה אחיד.'],['סגירות וגמר קצה','חיפוי חזיתות, פנלים וסגירה נקייה של שולי המשטח.'],['תחזוקה תקופתית','בדיקת ברגים, ניקוי וחידוש שכבת ההגנה.']],steps:['בדיקת קרקע וניקוז','הקמת תשתית וחלוקת לוחות','התקנה, ליטוש ושכבת הגנה']};
+serviceData['מטבחים']={intro:'שיפוץ מטבח מתואם מהפירוק ועד החיבור הסופי לנגרות ולמכשירים.',items:[['פירוק מטבח קיים','פירוק מבוקר ופינוי ארונות, משטח וחיפויים.'],['הכנות אינסטלציה','שינוי נקודות מים וניקוז לכיור, מדיח ומקרר.'],['הכנות חשמל','שקעים, תאורה ונקודות ייעודיות למכשירי חשמל.'],['ריצוף וחיפוי','יישור, ריצוף וחיפוי קיר באזור העבודה.'],['תיקוני קירות וצבע','סגירת תעלות, טיח, שפכטל וצביעה לפני התקנת הנגרות.'],['התאמות לנגרות','הכנת מידות, קירות ונקודות לפי תכנית המטבח.'],['התקנת כיור וברז','חיבור סופי, איטום ובדיקת נזילות.'],['גמר והשלמות','סיליקון, פנלים, תיקוני צבע וניקוי למסירה.']],steps:['פירוק ומיפוי תשתיות','ביצוע מים, חשמל וחיפויים','התאמות נגרות וחיבור סופי']};
 
 const header=document.querySelector('.site-header');
+const availability=document.querySelector('.direct>span');if(availability)availability.textContent='זמינים לפניות 24/6';
 addEventListener('scroll',()=>header.classList.toggle('sticky',scrollY>30),{passive:true});
 const menuBtn=document.querySelector('.menu-toggle'),mobileMenu=document.querySelector('.mobile-menu');
 menuBtn.addEventListener('click',()=>{const open=menuBtn.getAttribute('aria-expanded')==='true';menuBtn.setAttribute('aria-expanded',String(!open));mobileMenu.classList.toggle('open',!open)});
@@ -25,8 +29,23 @@ modalServices.addEventListener('click',e=>{const b=e.target.closest('[data-sub]'
 modal.querySelectorAll('[data-close]').forEach(x=>x.addEventListener('click',closeModal));addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
 const serviceSelect=document.querySelector('#serviceSelect'),subSelect=document.querySelector('#subserviceSelect');
+['עבודות גבס','דקים','מטבחים'].forEach(name=>{if(![...serviceSelect.options].some(o=>o.value===name))serviceSelect.add(new Option(name,name))});
 function fillSubs(service,selected=''){const data=serviceData[service];subSelect.innerHTML=data?'<option value="">בחירת עבודה</option>'+data.items.map(([x])=>`<option${x===selected?' selected':''}>${x}</option>`).join(''):'<option value="">בחרו קודם תחום</option>'}
 serviceSelect.addEventListener('change',()=>fillSubs(serviceSelect.value));
 document.querySelector('#modalQuote').addEventListener('click',()=>{serviceSelect.value=activeService;fillSubs(activeService,activeSub);closeModal();document.querySelector('#contact').scrollIntoView({behavior:'smooth'});setTimeout(()=>subSelect.focus(),700)});
 
 document.querySelector('#leadForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);const msg=`היי, הגעתי מהאתר של חיטמן שיפוצים.\nשם: ${f.get('name')}\nתחום: ${f.get('service')}\nעבודה: ${f.get('subservice')||'לא נבחרה'}\nמיקום: ${f.get('location')||'לא צוין'}\nפרטים: ${f.get('details')||'לא צוינו'}`;open('https://wa.me/972549529843?text='+encodeURIComponent(msg),'_blank','noopener')});
+
+
+const languagePickers=document.querySelectorAll('[data-language]');
+languagePickers.forEach(picker=>picker.addEventListener('change',()=>{
+  const language=picker.value;
+  languagePickers.forEach(other=>other.value=language);
+  if(language==='he'){location.href=location.origin+location.pathname+location.hash;return}
+  const translateUrl=language==='all'
+    ? 'https://translate.google.com/?sl=he&op=websites&text='+encodeURIComponent(location.href)
+    : 'https://translate.google.com/translate?sl=he&tl='+encodeURIComponent(language)+'&u='+encodeURIComponent(location.href);
+  open(translateUrl,'_blank','noopener');
+  picker.value='he';
+}));
+
