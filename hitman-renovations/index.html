@@ -13,7 +13,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=202612062015"><link rel="stylesheet" href="scroll-projects.css?v=202612061235">
 <style>
-[data-wall-project] .wipe-line { display:none }
+[data-wall-project] .wipe-line,
+[data-wall-project] .project-overlay { display: none !important; }
+[data-wall-project] .project-image.before { filter: none; }
+[data-wall-project] .project-copy { text-shadow: 0 2px 10px #000, 0 1px 3px #000; }
 .examples { margin: 2rem 0; }
 .examples details { border-top:1px solid #85858b; }
 .examples summary { padding:.85rem 0; cursor:pointer; font-weight:700; }
