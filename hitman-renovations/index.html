@@ -29,6 +29,12 @@
 .example-cover .example-photo { display:block; transform:translateY(-12%); }
 .sub-example { display:block; max-width: 260px; border-radius: 6px; margin:.4rem 0 .7rem; }
 </style>
+<style>
+#modalServices .sub-example { display:none; }
+#modalServices .subcategory-photo { display:block; grid-column:1/-1; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:6px; margin-bottom:.6rem; position:relative; }
+.subcategory-photo > span { position:absolute; width:100%; aspect-ratio:1; top:50%; transform:translateY(-50%); background-size:400% 400%; background-repeat:no-repeat; }
+.subcategory-photo > img { width:100%; height:100%; object-fit:cover; display:block; }
+</style>
 </head>
 <body>
 <div class="site-loader" aria-hidden="true"><div><span class="loader-logo">חיטמן</span><i></i><small>בונים את החוויה</small></div></div><div class="page-progress" aria-hidden="true"><i></i></div><div class="cursor-aura" aria-hidden="true"></div>
@@ -100,6 +106,42 @@
     }
   };
   new MutationObserver(addPhotos).observe(list, { childList: true });
+})();
+</script>
+<script>
+(() => {
+  const photos = {"מחיצות גבס":["finishes",0],"הנמכות תקרה":["finishes",1],"נישות ומדפים":["finishes",2],"מזנוני גבס":["finishes",3],"תאורה נסתרת":["finishes",4],"סגירת פתחים":["finishes",5],"גבס עמיד למים":["finishes",6],"תיקוני גבס":["finishes",7],"ריצוף פנים":["finishes",8],"ריצוף חוץ":["finishes",9],"חיפוי קירות":["finishes",10],"ריצוף וחיפוי":["finishes",10],"רובה ופנלים":["finishes",11],"צביעת פנים":["finishes",12],"תיקוני קירות וצבע":["finishes",12],"צביעת חוץ":["finishes",13],"צביעה דקורטיבית":["finishes",14],"תיקוני טיח":["finishes",15],"איטום גגות שטוחים":["systems",0],"זיפות גגות":["systems",1],"איטום מרפסות":["systems",2],"איטום סדקים וחיבורים":["systems",3],"מרזבים וניקוז":["systems",4],"איטום פרגולות":["systems",5],"איטום חיבור לקיר":["systems",5],"איטום חדרים רטובים":["systems",6],"החלפת קווי מים":["systems",8],"הכנות אינסטלציה":["systems",8],"קווי ניקוז וביוב":["systems",9],"הכנות לחדר רחצה":["systems",10],"התקנת כיור וברז":["systems",10],"הכנות למטבח":["systems",11],"תיקוני נזילות":["systems",13],"התקנת כלים סניטריים":["systems",14],"הריסה ופינוי":["structure",0],"עבודות גבס":["structure",1],"שיפוץ דירה מלא":["structure",2],"תיקוני גמר":["structure",3],"פירוק והחלפה":["structure",4],"ריצוף על ריצוף":["structure",5],"שפכטל והחלקה":["structure",6],"טיפול בעובש":["structure",7],"קירות חוץ":["structure",8],"פרגולה לפי מידה":["structure",9],"חידוש פרגולה":["structure",10],"קירוי והצללה":["structure",11],"החלפת קורות":["structure",12],"תחזוקה תקופתית":["structure",13],"פרגולה קבועה":["structure",14],"קירוי אטום":["structure",15],"הצללה":["outdoor",0],"סגירות צד":["outdoor",1],"מרזב משולב":["outdoor",2],"תיקון וחידוש":["outdoor",3],"דק עץ אורן":["outdoor",4],"דק איפאה":["outdoor",5],"דק סינתטי":["outdoor",6],"חידוש דק":["outdoor",7],"תיקון תשתית":["outdoor",8],"מדרגות דק":["outdoor",9],"סגירות וגמר קצה":["outdoor",10],"תחזוקת דק":["outdoor",11],"פירוק מטבח קיים":["outdoor",12],"הכנות חשמל":["outdoor",13],"התאמות לנגרות":["outdoor",14],"גמר והשלמות":["outdoor",15]};
+  const renovationPhotos = {'שיפוץ מטבח':'ai-04-kitchen-after.jpg','שיפוץ חדר רחצה':'ai-02-bathroom-after.jpg'};
+  const cards = document.querySelector('#modalServices');
+  if (!cards) return;
+  new MutationObserver(() => {
+    for (const button of cards.querySelectorAll('[data-sub]')) {
+      if (button.querySelector('.subcategory-photo')) continue;
+      const title = button.dataset.sub;
+      const deckMaintenance = title === 'תחזוקה תקופתית' && document.querySelector('#modalTitle').textContent.trim() === 'דקים';
+      const tile = photos[deckMaintenance ? 'תחזוקת דק' : title];
+      const original = renovationPhotos[title];
+      if (!tile && !original) continue;
+      const frame = document.createElement('span');
+      frame.className = 'subcategory-photo';
+      frame.setAttribute('role', 'img');
+      frame.setAttribute('aria-label', 'תמונת המחשה: ' + title);
+      if (original) {
+        const img = document.createElement('img');
+        img.src = 'assets/ai/' + original;
+        img.alt = '';
+        img.loading = 'lazy';
+        frame.append(img);
+      } else {
+        const [sheet, position] = tile;
+        const photo = document.createElement('span');
+        photo.style.backgroundImage = 'url(work-' + sheet + '.jpg)';
+        photo.style.backgroundPosition = (position % 4) * 100 / 3 + '% ' + Math.floor(position / 4) * 100 / 3 + '%';
+        frame.append(photo);
+      }
+      button.prepend(frame);
+    }
+  }).observe(cards, {childList:true});
 })();
 </script>
 </body></html>
