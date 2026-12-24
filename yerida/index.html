@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ירידה - הורדת המשחק</title>
+<meta property="og:title" content="ירידה - משחק אופני הרים"><meta property="og:description" content="הורדה למחשב Windows, 259 מ״ב"><meta property="og:image" content="https://yot70179-dev.github.io/yerida/forest.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f5f0e2;background:#12140f url(forest.jpg) center/cover fixed;font:17px/1.6 system-ui,"Segoe UI",Arial,sans-serif}
+main{min-height:100vh;padding:8vh 24px 40px;background:linear-gradient(#0a0c08aa,#0a0c08e0)}main>*{max-width:620px;margin-inline:auto}
+h1{font-size:clamp(44px,11vw,76px);line-height:1;margin-block:0 10px}h2{font-size:22px;margin-block:36px 6px}p{margin-block:0 14px}
+button{display:block;width:100%;min-height:64px;margin-block:24px 12px;border:0;border-radius:6px;background:#cc541a;color:#fff;font-family:inherit;font-size:22px;font-weight:700;cursor:pointer}button:hover{background:#e66b26}button:disabled{background:#5a4a3c;cursor:default}button:focus-visible{outline:3px solid #ffd99a;outline-offset:3px}
+progress{width:100%;height:14px;accent-color:#e66b26}#s{min-height:28px}ol{padding-inline-start:22px;margin:0 auto}img{display:block;width:100%;border-radius:6px;margin-top:32px}
+</style></head><body><main>
+<h1>ירידה</h1><p>משחק אופני הרים בגוף ראשון: מסלול יער ומסלול מדבר.</p>
+<p id="ph" hidden><b>המשחק עובד רק במחשב Windows.</b> פתחו את הקישור הזה במחשב, למשל דרך WhatsApp Web.</p>
+<button id="b">הורדת המשחק (259 מ״ב)</button><progress id="g" max="1" value="0" hidden></progress><p id="s" role="status"></p>
+<h2>איך מתקינים</h2><ol><li>לוחצים על הכפתור ומשאירים את הדף פתוח עד הסוף.</li><li>פותחים את הקובץ Yerida-Setup.exe ועוקבים אחרי ההתקנה.</li><li>לקובץ אין חתימה דיגיטלית, לכן Windows עשוי להציג אזהרה. מי שסומך על מי ששלח את הקישור יכול ללחוץ ״מידע נוסף״ ואז ״הפעל בכל זאת״.</li></ol>
+<h2>איך משחקים</h2><p>היגוי: A ו־D או החצים. דיווש: W. בלמים: S. קפיצה: להחזיק רווח ולשחרר. חזרה לנקודה האחרונה: R. עצירה: Esc.</p>
+<img src="desert.jpg" alt="מסלול המדבר במשחק">
+</main><script>
+const P=[["p00.bin", 20000000, "6cd477a3b110cf5d9e3eee2bd7f1f91c1730ce85e6e4647c08268b994ad7ee4e"], ["p01.bin", 20000000, "ebea11586be20cfef31fdd94f583278f593b3b9b0cc29e0bfdce06d7edf1ecc4"], ["p02.bin", 20000000, "d43fde3c9f094830ed812e7ebc4e71e91103bcf99c8ac025054c5348df76aee3"], ["p03.bin", 20000000, "4a10dc1ed01e5f03d2f1c15b81193fd2309173c7923dbd035cf3de6372da1b13"], ["p04.bin", 20000000, "85e29dcd3db369fd24f94a331bc621f070bc892393dd9f21c912afbecd207303"], ["p05.bin", 20000000, "13f40d782477a8c3e7e5a584240ef2f1de6e75aec29f614ef837804bd71d0a27"], ["p06.bin", 20000000, "e9571995a9185a02d34d52ff3752550304e084e71dde371769e3c020f434124e"], ["p07.bin", 20000000, "2115b7542af7a9c46af4841ae9cf44fca7e89beafd7c63c322c799d3ab0de7da"], ["p08.bin", 20000000, "95adf40acb39a2476baa2cb8bdb0e17055096a3fa6da88afa2fb06d701cb1d16"], ["p09.bin", 20000000, "1d5c21850ba42502f60cea3e094db61ffe0e858c5b132789027b1ec79b5109df"], ["p10.bin", 20000000, "4472d7469a47872e594101e927737e30eeaff2b686b34f9484749ea2509b13ee"], ["p11.bin", 20000000, "51f414d6cb43840732d8e0121e61055c4946a709995bf8206192a930f134c1e7"], ["p12.bin", 19022008, "0a42a6907727a6fd648d9a0af81714121743171a9b48ecd88346d66f0525fd52"]],T=P.reduce((a,p)=>a+p[1],0),$=i=>document.getElementById(i),mb=n=>Math.round(n/1e6),done=[];
+if(!/Windows/.test(navigator.userAgent))$('ph').hidden=false;
+async function part([f,n,h],base){
+  for(let t=0;;t++)try{
+    const r=await fetch(f);if(!r.ok)throw Error(r.status);
+    const rd=r.body.getReader(),c=[];let got=0;
+    for(;;){const {done:e,value:v}=await rd.read();if(e)break;c.push(v);got+=v.length;$('g').value=(base+got)/T;$('s').textContent='ירדו '+mb(base+got)+' מתוך '+mb(T)+' מ״ב'}
+    const b=new Blob(c);
+    const d=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await b.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');
+    if(b.size!==n||d!==h)throw Error('part');return b
+  }catch(e){if(t>=3)throw e;await new Promise(r=>setTimeout(r,1500*(t+1)))}
+}
+$('b').onclick=async()=>{
+  $('b').disabled=true;$('g').hidden=false;
+  try{
+    for(let i=done.length;i<P.length;i++)done[i]=await part(P[i],P.slice(0,i).reduce((a,p)=>a+p[1],0));
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(done,{type:'application/octet-stream'}));a.download='Yerida-Setup.exe';document.body.append(a);a.click();a.remove();
+    $('s').textContent='ההורדה הסתיימה. הקובץ Yerida-Setup.exe נמצא בתיקיית ההורדות.';$('b').textContent='לשמור שוב';
+  }catch(e){$('s').textContent='ההורדה נעצרה. בדקו את החיבור ולחצו שוב, היא תמשיך מאותו מקום.';$('b').textContent='להמשיך בהורדה'}
+  $('b').disabled=false
+};
+</script></body></html>
